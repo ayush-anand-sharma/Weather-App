@@ -4,7 +4,6 @@ package com.ayushcodes.weatherapp // DEFINES THE PACKAGE NAME FOR THE APPLICATIO
 // ===== IMPORTS =====
 import android.Manifest // REQUIRED FOR LOCATION PERMISSIONS
 import android.annotation.SuppressLint // SUPPRESSES LINT WARNINGS FOR SPECIFIC CODE SECTIONS
-import android.app.Activity // REPRESENTS AN ACTIVITY, A SINGLE SCREEN IN AN APP
 import android.content.Context // PROVIDES ACCESS TO APPLICATION-SPECIFIC RESOURCES AND CLASSES
 import android.content.Intent // AN INTENT IS A MESSAGING OBJECT YOU CAN USE TO REQUEST AN ACTION FROM ANOTHER APP COMPONENT
 import android.content.pm.PackageManager // PROVIDES INFORMATION ABOUT APPLICATION PACKAGES INSTALLED ON THE DEVICE
@@ -86,7 +85,7 @@ class MainActivity : AppCompatActivity() { // MAIN ACTIVITY OF THE APPLICATION
         loadingView.visibility = View.VISIBLE // MAKES THE LOADING VIEW VISIBLE
 
         fusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this) // INITIALIZES THE FUSED LOCATION CLIENT
-        connectivityManager = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager // INITIALIZES THE CONNECTIVITY MANAGER
+        connectivityManager = getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager // INITIALIZES THE CONNECTIVITY MANAGER
 
         // INITIALIZE THE SUGGESTIONS ADAPTER AND RECYCLERVIEW
         suggestionsAdapter = SuggestionsAdapter(emptyList()) { cityName -> // CREATES A NEW SUGGESTIONS ADAPTER
@@ -179,7 +178,7 @@ class MainActivity : AppCompatActivity() { // MAIN ACTIVITY OF THE APPLICATION
 
     // CHECK IF GPS IS ON
     private fun checkLocationEnabled() { // CHECKS IF THE LOCATION SERVICES ARE ENABLED ON THE DEVICE
-        val locationManager = getSystemService(Context.LOCATION_SERVICE) as LocationManager // INITIALIZES THE LOCATION MANAGER
+        val locationManager = getSystemService(LOCATION_SERVICE) as LocationManager // INITIALIZES THE LOCATION MANAGER
         val enabled = locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER) || // CHECKS IF GPS PROVIDER IS ENABLED
                 locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER) // CHECKS IF NETWORK PROVIDER IS ENABLED
 
@@ -260,7 +259,7 @@ class MainActivity : AppCompatActivity() { // MAIN ACTIVITY OF THE APPLICATION
         return try { // TRIES TO GET THE ADDRESS
             val address = geoCoder.getFromLocation(lat, long, 1) // GETS THE ADDRESS FROM THE LOCATION
             address?.firstOrNull()?.locality ?: address?.firstOrNull()?.adminArea // RETURNS THE CITY NAME
-        } catch (e: Exception) { // CATCHES ANY EXCEPTION THAT MIGHT OCCUR
+        } catch (_: Exception) { // CATCHES ANY EXCEPTION THAT MIGHT OCCUR
             null // RETURNS NULL IF AN EXCEPTION OCCURS
         } // END OF TRY-CATCH BLOCK
     } // END OF GET CITY NAME METHOD
@@ -533,7 +532,7 @@ class MainActivity : AppCompatActivity() { // MAIN ACTIVITY OF THE APPLICATION
     // DAY NAME
     fun dayName(timeStamp: Long): String { // GETS THE DAY NAME FROM A TIMESTAMP
         val sdf = SimpleDateFormat("EEEE", Locale.getDefault()) // CREATES A NEW SIMPLE DATE FORMAT OBJECT
-        return sdf.format(Date()) // RETURNS THE FORMATTED DAY NAME
+        return sdf.format(Date(timeStamp)) // RETURNS THE FORMATTED DAY NAME
     } // END OF DAY NAME METHOD
 
     // DATE
